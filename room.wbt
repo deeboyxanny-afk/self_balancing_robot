@@ -1,0 +1,157 @@
+#VRML_SIM R2027a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  basicTimeStep 8
+}
+Viewpoint {
+  orientation 0.1188596083952308 0.007469054133222651 -0.992882977355583 3.0169010457474124
+  position 9.81184753067831 0.09760302991079081 1.781290167107582
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 20 24
+}
+Robot {
+  translation -8.394551039870812e-05 -0.4225242939036449 0.0001201864896005489
+  rotation 0.9999999853371132 -0.00013142847007351877 0.00010978310672807736 0.13890731865366152
+  children [
+    Accelerometer {
+      translation 0 0 0.2
+      rotation 1 0 0 0
+    }
+    Gyro {
+      translation 0 0 0.2
+      rotation 1 0 0 0
+    }
+    InertialUnit {
+      translation 0 0 0.2
+      rotation 1 0 0 0
+      name "imu"
+    }
+    DEF MPU6050 Transform {
+      translation 0 0 0.2
+      rotation 1 0 0 0.175
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 0
+          }
+          geometry Box {
+            size 0.02 0.0155 0.011
+          }
+        }
+      ]
+    }
+    DEF right_wheel HingeJoint {
+      jointParameters HingeJointParameters {
+        position 70
+        anchor 0.0875 0 0.045
+      }
+      device [
+        PositionSensor {
+          name "Ps_2"
+        }
+        RotationalMotor {
+          name "motor_2"
+          maxVelocity 1000
+          maxTorque 300
+        }
+      ]
+      endPoint Solid {
+        translation 0.08750000077174652 -1.1931827487306264e-06 0.04500196934081811
+        rotation 0.5944313341523882 -0.5420935357688015 0.5939579004066625 4.135767640751549
+        children [
+          DEF right_wheel Shape {
+            appearance PBRAppearance {
+              baseColor 0 0 1
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.025
+              radius 0.045
+            }
+          }
+        ]
+        name "solid(1)"
+        boundingObject USE right_wheel
+        physics Physics {
+        }
+      }
+    }
+    DEF left_wheel HingeJoint {
+      jointParameters HingeJointParameters {
+        position 70
+        anchor -0.0875 0 0.045
+      }
+      device [
+        PositionSensor {
+          name "ps_1"
+        }
+        RotationalMotor {
+          name "motor_1"
+          maxVelocity 1000
+          maxTorque 300
+        }
+      ]
+      endPoint Solid {
+        translation -0.0874999995142061 -1.2843362154669615e-06 0.04500192030881661
+        rotation 0.5944313548670578 -0.542093489436691 0.593957921961873 4.135767569745261
+        children [
+          DEF left_wheel Shape {
+            appearance PBRAppearance {
+              baseColor 0 0 1
+              roughness 1
+              metalness 0
+            }
+            geometry Cylinder {
+              height 0.025
+              radius 0.045
+            }
+          }
+        ]
+        boundingObject USE left_wheel
+        physics Physics {
+        }
+      }
+    }
+    Transform {
+      translation 0 0 0.16
+      children [
+        DEF body Shape {
+          appearance PBRAppearance {
+            baseColor 1 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.15 0.15 0.25
+          }
+        }
+      ]
+    }
+  ]
+  boundingObject Pose {
+    translation 0 0 0.16
+    children [
+      Box {
+        size 0.15 0.15 0.25
+      }
+    ]
+  }
+  physics Physics {
+    centerOfMass [
+      0 0 0.7
+    ]
+  }
+  controller "my_controller2"
+  linearVelocity 0.00042334109332759596 -0.803002473094281 -0.05569520062746824
+  angularVelocity 1.0667326439398641 0.0005999094870560236 3.0459951024197586e-05
+}
