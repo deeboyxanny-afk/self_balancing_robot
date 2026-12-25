@@ -5,6 +5,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/RectangleArena.proto"
 
 WorldInfo {
+  title "Self Balancing Robot"
   basicTimeStep 8
 }
 Viewpoint {
@@ -19,8 +20,8 @@ RectangleArena {
   floorSize 20 24
 }
 Robot {
-  translation -8.394551039870812e-05 -0.4225242939036449 0.0001201864896005489
-  rotation 0.9999999853371132 -0.00013142847007351877 0.00010978310672807736 0.13890731865366152
+  translation -4.602417825670426e-05 -1.0615959864849585 -0.0005923884817385927
+  rotation -0.9845452485968503 0.038660301182090726 0.17080993699980246 0.00038421183229425177
   children [
     Accelerometer {
       translation 0 0 0.2
@@ -51,7 +52,7 @@ Robot {
     }
     DEF right_wheel HingeJoint {
       jointParameters HingeJointParameters {
-        position 70
+        position 84.38211550344502
         anchor 0.0875 0 0.045
       }
       device [
@@ -65,8 +66,8 @@ Robot {
         }
       ]
       endPoint Solid {
-        translation 0.08750000077174652 -1.1931827487306264e-06 0.04500196934081811
-        rotation 0.5944313341523882 -0.5420935357688015 0.5939579004066625 4.135767640751549
+        translation 0.08750000077174652 -1.6212011211074546e-06 0.044998364856197556
+        rotation -0.07661360163360682 -0.9941178130084226 -0.07655148531594833 4.707287074863618
         children [
           DEF right_wheel Shape {
             appearance PBRAppearance {
@@ -84,11 +85,13 @@ Robot {
         boundingObject USE right_wheel
         physics Physics {
         }
+        linearVelocity 6.907127536697473e-06 -0.10999181420466747 4.952762038515826e-07
+        angularVelocity 2.4443372194437196 0.00015347826830982027 3.0362920819369332e-06
       }
     }
     DEF left_wheel HingeJoint {
       jointParameters HingeJointParameters {
-        position 70
+        position 84.38211572771982
         anchor -0.0875 0 0.045
       }
       device [
@@ -102,8 +105,8 @@ Robot {
         }
       ]
       endPoint Solid {
-        translation -0.0874999995142061 -1.2843362154669615e-06 0.04500192030881661
-        rotation 0.5944313548670578 -0.542093489436691 0.593957921961873 4.135767569745261
+        translation -0.0874999995142061 -1.5515270496122253e-06 0.04499828831390733
+        rotation -0.07661365363643657 -0.9941178050811167 -0.07655153621697706 4.707287066366
         children [
           DEF left_wheel Shape {
             appearance PBRAppearance {
@@ -120,6 +123,8 @@ Robot {
         boundingObject USE left_wheel
         physics Physics {
         }
+        linearVelocity 6.9075502729497244e-06 -0.10999860109192484 -4.7328803390381304e-07
+        angularVelocity 2.4443378278423418 0.0001534783536417524 3.0362783326231785e-06
       }
     }
     Transform {
@@ -152,6 +157,6 @@ Robot {
     ]
   }
   controller "my_controller2"
-  linearVelocity 0.00042334109332759596 -0.803002473094281 -0.05569520062746824
-  angularVelocity 1.0667326439398641 0.0005999094870560236 3.0459951024197586e-05
+  linearVelocity 2.5716673089077244e-06 -0.11003575966842463 3.94764016565959e-06
+  angularVelocity 5.5723373198905564e-05 -6.6047740721771025e-06 3.9436347187717364e-05
 }
